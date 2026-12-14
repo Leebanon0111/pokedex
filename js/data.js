@@ -94,7 +94,7 @@ function getImage(sprites) {
  * @returns {string}
  */
 function getImage(sprites) {
-  // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getImage ».
+  return sprites.other['official-artwork'].front_default;
 }
 
 // ---------- ★★ Une fonction par champ, puis l'assemblage ----------
@@ -114,7 +114,11 @@ function getImage(sprites) {
  * @returns {string}
  */
 function formatHeight(decimeters) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
+  return (decimeters / 10).toFixed(1).replace('.', ',') + ' m';
+}
+
+function formatWeight(hectograms) {
+  return (hectograms / 10).toFixed(1).replace('.', ',') + ' kg';
 }
 
 /**
