@@ -63,8 +63,14 @@ const STAT_LABELS = {
  * @returns {string}
  */
 function getFrenchName(names) {
-  // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getFrenchName ».
+  const french = names.find((n) => n.language === 'fr');
+  return french ? french.name : '';
 }
+
+function getImage(sprites) {
+  return sprites.other['official-artwork'].front_default;
+}
+
 
 /**
  * ★ getImage : l'adresse de la grande illustration officielle.
