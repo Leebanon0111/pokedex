@@ -117,10 +117,6 @@ function formatHeight(decimeters) {
   return (decimeters / 10).toFixed(1).replace('.', ',') + ' m';
 }
 
-function formatWeight(hectograms) {
-  return (hectograms / 10).toFixed(1).replace('.', ',') + ' kg';
-}
-
 /**
  * ★★ formatWeight : le poids en kilos, à la française.
  *
@@ -136,9 +132,8 @@ function formatWeight(hectograms) {
  * @returns {string}
  */
 function formatWeight(hectograms) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
+  return (hectograms / 10).toFixed(1).replace('.', ',') + ' kg';
 }
-
 /**
  * ★★ getDescription : la description la plus récente, en français, sur une seule ligne.
  *
