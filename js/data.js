@@ -159,12 +159,12 @@ function formatWeight(hectograms) {
  * @returns {string}
  */
 function getDescription(descriptions) {
-  const french = descriptions.filter((d) => ___);   // garder les "fr"
-  const last = french.at(___);                      // prendre la dernière
+  const french = descriptions.filter((d) => d.language === 'fr');
+  const last = french.at(-1);
   if (!last) {
-    return ___;                                     // aucune description française
+    return '';
   }
-  return last.___.replace(/\s+/g, ___).___();       // nettoyer le texte
+  return last.flavor_text.replace(/\s+/g, ' ').trim();
 }
 
 /**
