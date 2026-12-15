@@ -298,8 +298,37 @@ function showDetail(id) {
   }
   currentPokemon = pokemon;
 
-  // TODO ★★★ À toi de jouer : remplis la fiche avec ce Pokémon (spécification ci-dessus).
-  // Pourquoi, découpage et indices : page de l'étape 2, section « showDetail ».
+   // La couleur de la fiche vient du type principal.
+  document.querySelector('#view-detail').dataset.type = pokemon.types[0]?.key ?? '';
+
+  // Les textes et l'image.
+  document.querySelector('#detail-name').textContent = pokemon.name;
+  document.querySelector('#detail-number').textContent = `#${pokemon.number}`;
+  const image = document.querySelector('#detail-image');
+  image.src = pokemon.image;
+  image.alt = pokemon.name;
+  document.querySelector('#detail-weight').textContent = pokemon.weight;
+  document.querySelector('#detail-height').textContent = pokemon.height;
+  document.querySelector('#detail-abilities').textContent = pokemon.abilities.join('\n');
+  document.querySelector('#detail-description').textContent = pokemon.description;
+
+  // Les types : on vide, puis une pastille par type.
+  const typesList = document.querySelector('#detail-types');
+  typesList.replaceChildren();
+  for (const type of pokemon.types) {
+    typesList.append(createTypePill(type));
+  }
+
+  // Les statistiques : on vide, puis une ligne par statistique.
+  const statsList = document.querySelector('#detail-stats');
+  statsList.replaceChildren();
+  for (const stat of pokemon.stats) {
+    statsList.append(createStatRow(stat));
+  }
+
+  // Les flèches : pas de précédent avant le n° 1, pas de suivant après le dernier.
+  document.querySelector('#detail-prev').disabled = pokemon.id === 1;
+  document.querySelector('#detail-next').disabled = pokemon.id === allPokemons.length;
 
   // Fourni : le bouton de l'équipe (étape 3), puis l'affichage de la fiche.
   updateTeamButton(pokemon);
