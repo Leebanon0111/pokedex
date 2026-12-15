@@ -356,11 +356,12 @@ async function fetchJson(fileName) {
  *   - transforme chaque Pokémon brut avec toPokemon, qui reçoit aussi la liste des types et celle des capacités ;
  *   - ne transforme rien ici : tout le travail est dans toPokemon et les fonctions qu'elle appelle.
  *
- * @returns {Promise<Pokemon[]>}
- */
-async function loadPokedex() {
-  // TODO ★★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « loadPokedex ».
-  return [];
+*/
+ async function loadPokedex() {
+  const rawPokemons = await fetchJson('pokemons.json');
+  const typesList = await fetchJson('types.json');
+  const abilitiesList = await fetchJson('abilities.json');
+  return rawPokemons.map((raw) => toPokemon(raw, typesList, abilitiesList));
 }
 
 /**
