@@ -228,9 +228,7 @@ function getAbilities(rawAbilities, abilitiesList) {
  * @param {{name: string, names: {fr: string, en: string}}[]} abilitiesList
  * @returns {string[]}
  */
-function getAbilities(rawAbilities, abilitiesList) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getTypes et getAbilities ».
-}
+
 
 /**
  * ★★ getStats : les six statistiques, avec leur libellé français.
@@ -259,7 +257,11 @@ function getAbilities(rawAbilities, abilitiesList) {
  * @returns {{key: string, label: string, value: number}[]}
  */
 function getStats(rawStats) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getStats ».
+  return rawStats.map((s) => ({
+    key: s.stat,
+    label: STAT_LABELS[s.stat],
+    value: s.base_stat,
+  }));
 }
 
 /**
