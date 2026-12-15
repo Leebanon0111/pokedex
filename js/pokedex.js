@@ -218,6 +218,13 @@ function setupList() {
       showDetail(Number(card.dataset.id)); // data-id est une chaîne : "7" devient 7
     }
   });
+  // ★★★ Les flèches de la fiche : le numéro d'avant ou d'après.
+  document.querySelector('#detail-prev').addEventListener('click', () => {
+    showDetail(currentPokemon.id - 1);
+  });
+  document.querySelector('#detail-next').addEventListener('click', () => {
+    showDetail(currentPokemon.id + 1);
+  });
 }
 
 /**
