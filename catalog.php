@@ -12,27 +12,19 @@ $pokemons = [
     ['id' => 25, 'name' => 'Pikachu', 'type' => 'Électrik'],
 ];
 
-// TODO 4 ★★ À toi de jouer : colle ici le haut de la page (partials/header.php). Pourquoi, découpage et indices : page de l'étape 4, section « TODO 4 ».
+// TODO 4 ★★ À toi de jouer : colle ici le haut de la page (partials/header.php).
 ?>
 <p class="status"><?= count($pokemons) ?> Pokémon</p>
 <ul class="grid">
-   <?php foreach ($pokemons as $pokemon): ?>
+  <?php foreach ($pokemons as $pokemon): ?>
   <li>
     <div class="card">
-      <!-- TODO 3 ★ À toi de jouer : le numéro sur trois chiffres, à la place de 001. Pourquoi, découpage et indices : page de l'étape 4, section « TODO 3 ». -->
+      <!-- TODO 3 ★ À toi de jouer : le numéro sur trois chiffres, à la place de 001. -->
       <span class="card-number">#001</span>
       <img class="card-image" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/<?= $pokemon['id'] ?>.png" alt="" width="72" height="72">
       <span class="card-name"><?= $pokemon['name'] ?></span>
     </div>
   </li>
   <?php endforeach; ?>
-  <li>
-    <div class="card">
-      <!-- TODO 3 ★ À toi de jouer : le numéro sur trois chiffres, à la place de 001. Pourquoi, découpage et indices : page de l'étape 4, section « TODO 3 ». -->
-      <span class="card-number">#001</span>
-      <img class="card-image" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" alt="" width="72" height="72">
-      <span class="card-name">Bulbizarre</span>
-    </div>
-  </li>
 </ul>
-<?php // TODO 5 ★★ À toi de jouer : colle ici le bas de la page (partials/footer.php). Pourquoi, découpage et indices : page de l'étape 4, section « TODO 5 ». ?>
+<?php // TODO 5 ★★ À toi de jouer : colle ici le bas de la page (partials/footer.php). ?>
