@@ -98,7 +98,20 @@ function createCard(pokemon) {
  * @param {Pokemon[]} pokemons
  */
 function renderList(pokemons) {
-  // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 2, section « renderList ».
+  // 1. Vider la liste.
+  listElement.replaceChildren();
+
+  // 2. Une carte par Pokémon.
+  for (const pokemon of pokemons) {
+    listElement.append(createCard(pokemon));
+  }
+
+  // 3. Le message, seulement si aucun Pokémon ne correspond.
+  if (pokemons.length === 0) {
+    listStatus.textContent = 'Aucun Pokémon ne correspond à votre recherche.';
+  } else {
+    listStatus.textContent = '';
+  }
 }
 
 /**
@@ -128,8 +141,29 @@ function normalize(text) {
  * @returns {Pokemon[]}
  */
 function getVisiblePokemons() {
-  // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 2, section « getVisiblePokemons ».
-  return allPokemons;
+  // 1. Ce que l'utilisateur a tapé, dans le même format que nos noms.
+  const query = normalize(criteria.query.trim());
+
+  // 2. Rien de tapé : on garde tout. Sinon, on garde ceux dont le nom contient la recherche.
+  let visible;
+  if (query === '') {
+    visible = allPokemons;
+  } else {
+    visible = allPokemons.filter((pokemon) => {
+      return normalize(pokemon.name).includes(query);
+    });
+  }
+
+  // 3. Une copie, pour que le tri ne change pas l'ordre de allPokemons.
+  const sorted = visible.slice();
+
+  // 4. Le tri, selon le critère choisi.
+  if (criteria.sort === 'name') {
+    sorted.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+  } else {
+    sorted.sort((a, b) => a.id - b.id);
+  }
+  return sorted;
 }
 
 /** Fourni : affiche la liste selon les critères actuels. */
