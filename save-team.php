@@ -23,7 +23,19 @@ if ($name === '' || mb_strlen($name) > 40 || count($team) === 0) {
     header('Location: my-teams.php?error=1');
     exit;
 }
-// TODO 2 ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 7, section « TODO 2 ».
-//   - avec des requêtes préparées : un INSERT dans team, puis un INSERT dans team_member par Pokémon
-//     (team_id, pokemon_id et position, de 1 à 6) ;
-//   - puis redirige vers my-teams.php?saved=<l'id de la nouvelle équipe>.
+$db = getDb();
+
+// 1. L'équipe : une ligne dans la table team.
+$statement = $db->prepare('INSERT INTO team (name) VALUES (:name)');
+$statement->execute(['name' => $name]);
+$teamId = (int) $db->lastInsertId();
+
+// 2. Les membres : une ligne par Pokémon dans team_member.
+$statement = $db->prepare('INSERT INTO team_member (team_id, pokemon_id, position) VALUES (:team_id, :pokemon_id, :position)');
+foreach ($team as $index => $pokemonId) {
+    $statement->execute(['team_id' => $teamId, 'pokemon_id' => $pokemonId, 'position' => $index + 1]);
+}
+
+// 3. Post/Redirect/Get : un F5 sur la page suivante n'enregistre pas l'équipe deux fois.
+header('Location: my-teams.php?saved=' . $teamId);
+exit;
