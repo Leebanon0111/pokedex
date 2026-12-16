@@ -40,7 +40,7 @@ require __DIR__ . '/partials/header.php';
 <ul class="saved-teams">
   <?php foreach ($teams as $teamId => $team): ?>
     <li class="saved-team">
-      <h2 class="saved-team-name"><?= $team['name'] /* TODO 4 ★★ À toi de jouer : échappe ce nom, il a été tapé par un utilisateur. Pourquoi, découpage et indices : page de l'étape 7, section « TODO 4 ». */ ?></h2>
+            <h2 class="saved-team-name"><?= htmlspecialchars($team['name']) ?></h2>
       <p class="saved-team-date">Enregistrée le <?= date('d/m/Y à H:i', strtotime($team['created_at'])) ?></p>
       <ul class="saved-team-members">
         <?php foreach ($team['members'] as $member): ?>
