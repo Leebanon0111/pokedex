@@ -58,7 +58,15 @@ function addToTeam(PDO $db, int $id): array
         return ['ok' => false, 'message' => "Ce Pokémon n'existe pas."];
     }
 
-    // TODO 6 ★★ (plus tard) : les règles « pas de doublon » et « 6 au maximum » viendront ici.
+       // 2. Pas de doublon.
+    if (in_array($id, getTeam(), true)) {
+        return ['ok' => false, 'message' => "$name est déjà dans votre équipe."];
+    }
+
+    // 3. Six Pokémon au maximum.
+    if (count(getTeam()) >= TEAM_MAX) {
+        return ['ok' => false, 'message' => 'Équipe complète (' . TEAM_MAX . '/' . TEAM_MAX . ') : retirez un Pokémon depuis Mon équipe.'];
+    }
 
     // 2. On l'ajoute à l'équipe, rangée dans la session.
     $team = getTeam();
