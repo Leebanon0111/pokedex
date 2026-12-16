@@ -138,6 +138,11 @@ function findTypesById(PDO $db): array
  */
 function findPokemon(PDO $db, int $id): ?array
 {
-    // TODO 4 ★★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « TODO 4 ».
-    return null;
+    $statement = $db->prepare('SELECT * FROM pokemon WHERE id = :id');
+    $statement->execute(['id' => $id]);
+    $row = $statement->fetch();
+    if ($row === false) {
+        return null;
+    }
+    return toPokemon($row, findTypesById($db)[$id] ?? [], findAbilitiesById($db)[$id] ?? []);
 }
