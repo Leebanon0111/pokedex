@@ -4,13 +4,9 @@
 
 $pageTitle = 'Catalogue';
 
-// Écrits à la main pour l'instant : à l'étape 5, les Pokémon viendront de la base de données.
-$pokemons = [
-    ['id' => 1, 'name' => 'Bulbizarre', 'type' => 'Plante'],
-    ['id' => 4, 'name' => 'Salamèche', 'type' => 'Feu'],
-    ['id' => 7, 'name' => 'Carapuce', 'type' => 'Eau'],
-    ['id' => 25, 'name' => 'Pikachu', 'type' => 'Électrik'],
-];
+require __DIR__ . '/src/db.php';
+require __DIR__ . '/src/pokemon.php';
+$pokemons = findAllPokemons(getDb());
 
 require __DIR__ . '/partials/header.php';
 ?>
@@ -26,4 +22,4 @@ require __DIR__ . '/partials/header.php';
   </li>
   <?php endforeach; ?>
 </ul>
-<?php // TODO 5 ★★ À toi de jouer : colle ici le bas de la page (partials/footer.php). ?>
+<?php require __DIR__ . '/partials/footer.php'; ?>
