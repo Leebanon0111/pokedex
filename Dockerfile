@@ -1,10 +1,11 @@
-# Step 9: the recipe of the image of your application.
-# Level: ★ easy. Instructions: step 9 page, section given in each TODO.
+# L'image officielle de PHP, avec Apache déjà dedans.
+FROM php:8.3-apache
 
-# TODO ★ « La recette » : start FROM the official PHP image that already contains Apache (php:8.3-apache).
+# PDO ne parle à MySQL et MariaDB qu'avec cette extension.
+RUN docker-php-ext-install pdo_mysql
 
-# TODO ★ « La recette » : install the PDO extension for MySQL and MariaDB (docker-php-ext-install pdo_mysql).
+# Le projet, dans le dossier servi par Apache.
+COPY . /var/www/html/
 
-# TODO ★ « La recette » : COPY the files of the project into the folder served by Apache (/var/www/html/).
-
-# TODO ★ « Les réglages » : COPY config.docker.php as config.php in that folder.
+# Les réglages de la base viennent de variables d'environnement (voir compose.yaml).
+COPY config.docker.php /var/www/html/config.php
